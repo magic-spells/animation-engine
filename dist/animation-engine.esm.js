@@ -103,8 +103,7 @@ function l(e) {
 	}
 	return c || (c = !0, console.warn(`AnimationEngine: unknown easing "${e}", falling back to linear.`)), o.linear;
 }
-//#endregion
-//#region src/values.js
+// src/values.js
 function u(e) {
 	return Math.round(e * 100) / 100;
 }
@@ -130,8 +129,7 @@ function h(e, t, n) {
 	for (let i in e) r[i] = m(e[i], t, n);
 	return r;
 }
-//#endregion
-//#region src/keyframes.js
+// src/keyframes.js
 function g(e) {
 	let n = Object.keys(e).map(Number).sort((e, t) => e - t), r = /* @__PURE__ */ new Map();
 	for (let t of n) for (let n in e[t]) r.has(n) || r.set(n, []), r.get(n).push(t);
@@ -159,8 +157,7 @@ function g(e) {
 	}
 	return a;
 }
-//#endregion
-//#region src/state.js
+// src/state.js
 var _ = /* @__PURE__ */ new WeakMap(), v = /* @__PURE__ */ new WeakMap();
 function y(e) {
 	let t = v.get(e);
@@ -173,8 +170,7 @@ function b(e, t) {
 		...t
 	});
 }
-//#endregion
-//#region src/dom.js
+// src/dom.js
 var x = !1;
 function S(e, t) {
 	for (let n in t) n.startsWith("--") && typeof e.style.setProperty == "function" ? e.style.setProperty(n, String(t[n])) : e.style[n] = t[n];
@@ -214,8 +210,7 @@ function E(e, t) {
 	}
 	return r;
 }
-//#endregion
-//#region src/tween.js
+// src/tween.js
 var D = class {
 	constructor({ el: e, frameEngine: t, endStyles: n, duration: r, easing: i, timeScale: a, onUpdate: o }) {
 		this.el = e, this.fe = t, this.endStyles = n, this.duration = r, this.easing = i, this.timeScale = a, this.onUpdate = o, this.elapsed = 0, this._done = !1, this._onTick = null, this._lastStyles = null, this.promise = new Promise((e) => {
@@ -229,11 +224,7 @@ var D = class {
 		if (this._done) return;
 		this.elapsed += e * this.timeScale();
 		let t = this.elapsed / this.duration;
-		if (t >= 1) {
-			this._lastStyles = this.endStyles, S(this.el, this.endStyles), this.onUpdate && this.onUpdate(this.endStyles, 1, this.el), this._finish();
-			return;
-		}
-		this._apply(t);
+		t >= 1 ? (this._lastStyles = this.endStyles, S(this.el, this.endStyles), this.onUpdate && this.onUpdate(this.endStyles, 1, this.el), this._finish()) : this._apply(t);
 	}
 	_apply(e) {
 		let t = this.fe.getFrame(this.easing(e));
@@ -255,8 +246,7 @@ function k(e) {
 function A() {
 	return O;
 }
-//#endregion
-//#region src/physics-tween.js
+// src/physics-tween.js
 var j = class {
 	constructor({ el: e, frameEngine: t, endStyles: n, physics: r, onUpdate: i }) {
 		if (!A()) throw Error("Physics step requires registerPhysics(PhysicsEngine) — install @magic-spells/physics-engine and register it once.");
@@ -434,11 +424,11 @@ var L = class extends e {
 	}
 	stop() {
 		let e = this._current;
-		!e || e.settled || (e.stopped = !0, this._cancelActive(e), this._settle(e, "stop"));
+		e && !e.settled && (e.stopped = !0, this._cancelActive(e), this._settle(e, "stop"));
 	}
 	finish() {
 		let e = this._current;
-		!e || e.settled || (e.finished = !0, this._cancelActive(e), this._applyEndStates(), this._settle(e, "complete"));
+		e && !e.settled && (e.finished = !0, this._cancelActive(e), this._applyEndStates(), this._settle(e, "complete"));
 	}
 	_start(e) {
 		this._execute(e).then(() => this._settle(e, "complete"), (t) => this._fail(e, t));
@@ -448,7 +438,7 @@ var L = class extends e {
 			this._applyEndStates();
 			return;
 		}
-		let t = this._loop === !0 ? Infinity : typeof this._loop == "number" ? this._loop : 1;
+		let t = this._loop === !0 ? 1e400 : typeof this._loop == "number" ? this._loop : 1;
 		for (let n = 0; n < t && !(e.stopped || e.finished); n++) {
 			let r = this._alternate && n % 2 == 1, i = r ? [...this._steps].reverse() : this._steps;
 			for (let t of i) if (e.stopped || e.finished || (await this._runStep(t, r, e), e.stopped || e.finished)) break;
@@ -650,11 +640,7 @@ var L = class extends e {
 		}
 	}
 	_fail(e, t) {
-		if (e.settled) {
-			console.error("AnimationEngine: error after scene settled:", t);
-			return;
-		}
-		e.settled = !0, this._current === e && (this._current = null, this._playing = !1), this._cancelActive(e), e.reject(t);
+		e.settled ? console.error("AnimationEngine: error after scene settled:", t) : (e.settled = !0, this._current === e && (this._current = null, this._playing = !1), this._cancelActive(e), e.reject(t));
 	}
 	_allTargetsDisconnected() {
 		let e = this._collectElements().filter((e) => e && typeof e.isConnected == "boolean");
@@ -672,10 +658,8 @@ function R(e) {
 	for (let n in e) t[100 - Number(n)] = e[n];
 	return t;
 }
-//#endregion
-//#region src/animation-engine.js
+// src/animation-engine.js
 function z(e) {
 	return new L(e);
 }
-//#endregion
 export { L as Scene, a as cubicBezier, o as easings, g as fillSparseKeyframes, f as pick, d as rand, k as registerPhysics, l as resolveEasing, z as scene, n as ticker };
