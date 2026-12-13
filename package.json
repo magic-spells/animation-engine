@@ -1,6 +1,6 @@
 {
   "name": "@magic-spells/animation-engine",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Declarative animation sequencing engine — chainable scenes with easing, physics, staggers, loops and randomness for the magic-spells ecosystem",
   "type": "module",
   "sideEffects": false,
@@ -41,7 +41,7 @@
     "@magic-spells/frame-engine": "^1.0.1"
   },
   "devDependencies": {
-    "@magic-spells/physics-engine": "^1.0.0",
-    "vite": "^8.1.4"
+    "@magic-spells/physics-engine": "^2.0.0",
+    "vite": "^8.4.2"
   }
 }
